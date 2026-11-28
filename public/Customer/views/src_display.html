@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <style type="text/css">
+      table,
+        tr,
+        td {
+            margin-top: 20px;
+            border: 1px solid black;
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+        div#editor {
+            width: 100%;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin: auto;
+            text-align: left;
+        }
+        body {
+            font-family: "Lato", sans-serif;
+        }
+        
+        
+        /* Style the tab */
+
+        .tab {
+            float: left;
+            border: 1px solid black;
+            background-color: #ffffff;
+            width: 20%;
+            height: auto !important;
+        }
+
+        /* Style the buttons inside the tab */
+
+        .tab button {
+            display: block;
+            background-color: inherit;
+            color: black;
+            padding: 17px 16px;
+            width: 100%;
+            border: none;
+            outline: none;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        /* Change background color of buttons on hover */
+
+        .tab button:hover {
+            background-color: #b5152b;
+            color: white;
+        }
+
+        /* Create an active/current "tab button" class */
+
+        .tab button.active {
+            background-color: #b5152b;
+            color: white;
+        }
+
+        /* Style the tab content */
+
+        .tabcontent {
+            height: auto !important;
+            float: left;
+            padding: 0px 12px;
+            border: 1px solid black;
+            width: 100%;
+
+            /* border-bottom: none; */
+        }
+
+        h3 {
+            padding: 0px;
+        }
+     .detailsPara {
+            color: #b5152b;
+        }
+
+        .ql-hidden {
+            display: none !important;
+        }
+
+        /* #edit_df{
+     height: 365px;
+   } */
+
+        @media print {
+            a[href]:after {
+                content: none !important;
+            }
+            
+                #non-printable {
+                    display: none !important;
+                }
+                #printable {
+                    display: block;
+                }
+        }
+
+
+        a {
+            color: #b5152b;
+        }
+        .disabledDiv {
+    pointer-events: none;
+    
+}
+
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+  } 
+body {
+  top: 0px !important; 
+  }
+    </style>
+    <style type="text/css" media="print">
+        @page 
+        {
+            size: auto;   /* auto is the initial value */
+            margin: 0mm;  /* this affects the margin in the printer settings */
+        }
+    </style>
+    
+
+    <title>Entgra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+        <script src="../../js/jquery.min.js"></script>
+        <script src="../../js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../css/styles.css">
+    <!-- <link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css"> -->
+    <link rel="stylesheet" type="text/css" href="../../css/user-styles.css">
+    <!-- <link rel="stylesheet" type="text/css" href="./css/bootstrap.min.css"> -->
+
+    <link rel="stylesheet" href="../../views/css/font-awesome.min.css">
+
+    <link rel="stylesheet" type="text/css" href="../../css/quill/quill.snow.css">
+    <script src="../../css/quill/quill.min.js"></script>
+    <script src="../../css/quill/quill.js"></script>
+
+<script type="text/javascript" charset="UTF-8" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <script type="text/javascript" charset="UTF-8" src="/Quality/Customer/transaction/supplier_resp.js"></script>
+
+
+</head>
+
+<body>
+    <div cam-widget-header="" id="non-printable">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/main" title="Tasklist">
+                <span class="brand-name">
+                    <img src="../../smalllogo.png"></img>
+                </span>
+            </a>
+            <div class="small-screen-warning">
+                <span class="glyphicon glyphicon-exclamation-sign ng-scope" tooltip="CAM_WIDGET_HEADER_SMALL_SCREEN_WARNING" tooltip-placement="bottom">
+                </span>
+            </div>
+        </div>
+
+        <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav navbar-left">
+                <li>
+                    <a href="/main" class="ng-binding">Home</a>
+                </li>
+                <li>
+                    <a onclick="goBack()" class="ng-binding">Go Back</a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="glyphicon glyphicon-user" id="uid"></span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/logout">Logout</a>
+                        </li>
+                    </ul>
+                </li>
+        <li>
+          <div id="google_translate_element"></div>
+        </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container disabledDiv" >
+           <center> <h3 style="color: #b5152b;">
+                <b>
+                    <img src="esselLogo.png" alt="Smiley face" height="40" width="60" />&nbsp;&nbsp;CUSTOMER COMPLAINT RESPONSE </b>
+            </h3>
+        </center>
+            <label>Notification No :&nbsp;</label>
+            <label id="lbl_noti"></label>
+            <table class=" pull-right">
+                <thead>
+                    <tr>
+                        <td>
+                            Complaint on material
+                        </td>
+                        <td>
+                            FYI
+                        </td>
+                        <td>
+                            QI
+                        </td>
+                    </tr>
+                </thead>
+                <tbody id="tbl_noti">
+    
+                </tbody>
+            </table>
+    
+    
+    
+            <div id="desc" class="tabcontent">
+                <div>
+                    <p class="detailsPara">
+                        <br>
+                        <b>Document the names of all involved in the investigation including the opeators.</b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+    
+                        <div id="edit_df" style="height: auto !important"></div>
+    
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <!-- <div id="doc_names" class="tabcontent">
+                    <div>
+                      <p class="detailsPara">
+                        <br>
+                        <b>Document the names of all involved in the investigation including line operators.</b>
+                      </p>
+                    </div>
+              
+                    <div class="panel-body">
+                      <div class="table-responsive">
+                        <table width="100%" class="table table-striped table-bordered table-hover" id="dataTables">
+                          <thead>
+                            <tr>
+                              <th>Name</th>
+                            </tr>
+                          </thead>
+                          <tbody id="tble" name="tble">
+                            <tr>
+                              <td>
+                                <input type="text" name="Tname" id="Tname" class="form-control" required>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div> -->
+            <div id="summery" class="tabcontent">
+                <div> <br>
+                        <b><center><h5>Summary</h5></center></b>
+                    <p class="detailsPara"> 
+                      <b>Summarize the event with details that accurately describe the root cause(s) or most probable root cause(s).</b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_smry" style="height: auto !important"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="u_situtn" class="tabcontent">
+                <div>
+                        <br>
+                        <strong>
+                            <center>
+                                <h5>Understand the situation</h5>
+                            </center>
+                        </strong>
+                    <p class="detailsPara">
+                        <b>Provide basic information that simplifies yet accuarately describe the technical aspects of what happened
+                            to cause the defect (was material poduced prior to and after defect affected by outage/process failure).</b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_uStn"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="rt_cause" class="tabcontent">
+                <div>
+                        <br>
+                        <strong>
+                            <center>
+                                <h5>Root Cause</h5>
+                            </center>
+                        </strong>
+                        <p class="detailsPara">
+                        <b>Describe what was done to identify and confirm the root cause(s) include potential causes ruled out and
+                            why?</b>
+                    </p>
+                    <p class="detailsPara">
+                        <b>List the root cause as(Human,Material,Method, and Equipment) and why.</b>
+                        <b>Ex. Human:Supported or not supported.</b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_rtCause"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="extent_ev" class="tabcontent">
+                <div>
+                    <br>
+                    <strong>
+                        <center>
+                            <h5>Extent of the event</h5>
+                        </center>
+                    </strong>
+                    <p class="detailsPara">
+                        <b>Document evidence identifying all material lots potentially impacted by the event.Explain the evidence
+                            that was gathered to define the scope?</b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_exEv"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="impact" class="tabcontent">
+                <div>
+                        <br>
+                        <strong>
+                            <center>
+                                <h5>Impact to Quality</h5>
+                            </center>
+                        </strong>
+                        <p class="detailsPara">
+                        <b>What is the potential quality impact of the material, within the defined scope? What evaluations were
+                            conducted to provide the quality assessment? Do you have any inventory of the material lot that has
+                            the defect? If so, please describe inspection process done to insure the defect doesn't recur in
+                            that lot.Or the isolation process
+                        </b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_impact"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="corr_pre" class="tabcontent">
+                <div> <br>
+                        <strong>
+                            <center>
+                                <h5>Corrective/Preventive</h5>
+                            </center>
+                        </strong>
+                        <p class="detailsPara">
+                        <b>Document all corrective/preventive actions and the rationale as how the actions are expected to eliminate
+                            the root cause(s) Include a clear plan and expected start date of corrective/preventive actions.
+                            </b>
+                    </p>
+                </div>
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_corPre"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="tbl_intrnl" class="tabcontent">
+                <h4>
+                    <p class="detailsPara">Internal use only</p>
+                </h4>
+                <table align="center" class="table table-bordered">
+                    <tr>
+                        <th>ECOM# </th>
+                        <td id="ecom">
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>OCP#</th>
+                        <td id="ocp">
+                          
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>FYI#</th>
+                        <td id="fyi">
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>BATCH NUMBER</th>
+                        <td id="b_no">
+                          
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>DAYCODE NUMBER</th>
+                        <td id="d_no">
+                           
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div id="response" class="tabcontent">
+                <div>
+                    <br>
+                    <strong>
+                        <center>
+                            <h5>Response Expectations</h5>
+                        </center>
+                    </strong>
+                    <b>
+                        <p class="detailsPara">
+                            The Complaint on material (COM) and FYI have an expected 15 business dat written response.On the suplier response please
+                            copy all MPD contacts. Consumer complaints will be issued by QA department.NOTE: If a consumer complaint
+                            is found to be supplier related,the consumer complaint will become a supplier QI.(Then a COM will
+                            be issued.)</p>
+                        <p class="detailsPara">Quality Incident(QI) has a 48 hr initial response and a 5 day final written response expectation. A (COM)
+                            is defined as out of specification.A(FYI) is defined, within specification but causes stops and line
+                            downtime.</p>
+                    </b>
+                </div>
+    
+                <div id="editor" class="row col-sm-12">
+                    <form>
+                        <div id="edit_rpns"></div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+            <div id="user_member" class="tabcontent">
+                    <br>
+                    <strong>
+                        <center>
+                            <h5>Team Members</h5>
+                        </center>
+                    </strong>
+                   <div id="usr_tbl"></div>
+            </div>
+        </div>
+        <br>
+        <center>
+            <button class="button btn btn-success" onclick="prnt()" id="non-printable">Print</button>
+        </center>
+        
+        <footer cam-widget-footer="" version="v7.8.0" class="ng-isolate-scope" id="non-printable">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-6 ng-binding" style="text-align: left;">
+                            Date and Time displayed in local timezone:
+                            <i class="ng-binding">Asia/Calcutta</i>
+                        </div>
+                        <div class="col-xs-6 ng-binding">
+                            Powered by
+                            <a href="">Essel BPMN </a>
+                            <span class="version ng-binding ">v1.0</span>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <script src="../../assets/date-input-polyfill.dist.js"></script>
+        <script>
+            /*  $(document).ready(function () {
+                 
+             }); */
+    
+            var editor = new Quill('#edit_df', {
+                bounds: '#edit_df',
+    
+            });
+            $(document).ready(function () {
+                var f_url = document.URL;
+                var url_array = f_url.split('=');
+                var u_id = url_array[url_array.length - 1];
+                get_display_data(u_id);
+            });
+    
+            function prnt() {
+                window.print();
+            }
+            function goBack() {
+                window.history.back();
+            }
+        var uid = localStorage.getItem("uid");
+        document.getElementById('uid').innerHTML = uid;
+        </script>
+        
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+       
+      new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+    }
+  </script>
+    </body>
+    
+    </html>

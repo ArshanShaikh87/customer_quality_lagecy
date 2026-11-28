@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<title>Entgra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--< base href="/" /> -->
+<link rel="stylesheet" href="../views/css/font-awesome.min.css">
+<link rel="stylesheet" href="../../css/bootstrap.min.css">
+<script src="../../js/jquery.min.js"></script>
+<script src="../../js/bootstrap.min.js"></script>
+<link rel="stylesheet" type="text/css" href="../../css/styles.css">
+<!-- <link rel="stylesheet" type="text/css" href="./css/bootstrap.min.css"> -->
+
+<link rel="stylesheet" type="text/css" href="../../css/jquery.dataTables.min.css">
+<script type="text/javascript" language="javascript" src="../../css/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.css">
+<script src="/Quality/Customer/transaction/supplier_resp.js"></script>
+
+</head>
+<!-- ---------------------------------header completed--------------------------------------------- -->
+
+<body>
+    <div cam-widget-header="">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/main" title="Tasklist">
+                <span class="brand-name">
+                    <img src="../../smalllogo.png"/>
+                </span>
+            </a>
+        </div>
+
+        <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav navbar-left">
+                <li>
+                    <a href="/main" class="ng-binding">Home</a>
+                </li>
+                <li>
+                    <a onclick="goBack()" class="ng-binding">Go Back</a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="glyphicon glyphicon-user" id="uid"></span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/main">Logout</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+    <center> <h3 style="color: #b5152b; padding-top:8px;">
+        <b>
+          <img src="/esselLogo.png" alt="Smiley face" height="40" width="60" />&nbsp;&nbsp;SUPPLIER COMPLAINT RESPONSE </b>
+      </h3></center>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>
+              Notification No
+            </th>
+            <th>
+              Month
+            </th>
+            <th>
+              Year
+            </th>
+            <th>
+              Customer
+            </th>
+            <th>
+              Material No
+            </th>
+          </tr>
+        </thead>
+        <tbody id=tbl_itm>
+        </tbody>
+      </table>
+      <form id="FrmFile" name="FrmFile" action="\uploadQltyFile" method="POST" enctype="multipart/form-data">
+      <div style="padding-top: 25px;" class="row col-md-12">
+          <input type="hidden" name="ncp" id="ncp">
+          <input type="hidden" name="usrid" id="usrid">
+        
+          <div class="col-md-4">Select File:  <input type="file" id="file_upld" name="file_upld" class="form-control" accept=".xls, .xlsx, .csv, .pdf, .doc, .docx, .png, .jpeg">  </div>
+          <div class="col-md-8">  
+                Description:
+                <textarea id="desc_file" name="desc_file" placeholder="Enter desciption" rows="5" class="form-control"></textarea>      
+        </div>
+      </div>
+      <input type="submit" id="save_upld" class="btn btn-success pull-right" style="margin-top: 15px;" value="Submit">
+    </form>
+    </div>
+    <footer cam-widget-footer="" version="v7.8.0" class="ng-isolate-scope">
+        <div class="container-fluid">
+            <div class="row">
+               <div class="col-xs-6 ng-binding" style="text-align: left;">
+                    Date and Time displayed in local timezone:
+                    <i class="ng-binding">Asia/Calcutta</i>
+                </div>
+                <div class="col-xs-6 ng-binding">
+                    Powered by
+                    <a href="">Essel BPMN </a>
+                    <span class="version ng-binding ">v1.0</span>
+                </div>
+            </div>
+    </footer>
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+        var uid = localStorage.getItem("uid");
+        document.getElementById('uid').innerHTML = uid;
+        $(document).ready(function () {
+            var f_url = document.URL;
+            var url_array = f_url.split('=');
+            var u_id = url_array[url_array.length - 1];
+            $('#ncp').val(u_id);
+            $('#usrid').val(uid);
+            noti_data(u_id);
+        });
+    </script>
+</body>
+
+</html>

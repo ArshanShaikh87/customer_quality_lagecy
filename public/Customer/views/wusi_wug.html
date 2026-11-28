@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <style type="text/css">
+        .loader {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: url('img/25.gif') 50% 50% no-repeat;
+            /* rgb(249, 249, 249); */
+        }
+
+        .row {
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .clickable {
+            cursor: pointer;
+        }
+
+        .panel {
+            border-color: #b5152b !important;
+        }
+
+        .panel-heading {
+            background-color: #b5152b;
+            color: white;
+        }
+
+        .panel-heading span {
+            margin-top: -20px;
+            font-size: 15px;
+        }
+
+        h4 {
+            color: #b5152b !important;
+        }
+        body {
+      font-family: "Lato", sans-serif;
+    }
+  
+    /* Style the tab */
+
+    .tab {
+      float: left;
+      border: 1px solid black;
+      background-color: #ffffff;
+      width: 20%;
+      height: auto !important;
+    }
+
+    /* Style the buttons inside the tab */
+
+    .tab button {
+      display: block;
+      background-color: inherit;
+      color: black;
+      padding: 17px 16px;
+      width: 100%;
+      border: none;
+      outline: none;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 17px;
+    }
+
+    /* Change background color of buttons on hover */
+
+    .tab button:hover {
+      background-color: #b5152b;
+      color: white;
+    }
+
+    /* Create an active/current "tab button" class */
+
+    .tab button.active {
+      background-color: #b5152b;
+      color: white;
+    }
+
+    /* Style the tab content */
+
+    .tabcontent {
+      height: auto !important;
+      float: left;
+      padding: 0px 12px;
+      border: 1px solid black;
+      width: 80%;
+
+      /* border-bottom: none; */
+    }
+
+    h3 {
+      padding: 0px;
+    }
+
+    .detailsPara {
+      color: #b5152b;
+    }
+    </style>
+    <title>Entgra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--< base href="/" /> -->
+    <link rel="stylesheet" href="../views/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../css/styles.css">
+    <!-- <link rel="stylesheet" type="text/css" href="./css/bootstrap.min.css"> -->
+
+    <link rel="stylesheet" type="text/css" href="../../css/jquery.dataTables.min.css">
+    <script type="text/javascript" language="javascript" src="../../css/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="../../css/quill/quill.snow.css">
+
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.3.0/codemirror.min.css">
+    <script  src="/Quality/Customer/transaction/quill_editor.js"></script><!--- for adding quil editor use this script funtion-->
+    
+
+</head>
+<!-- ---------------------------------header completed--------------------------------------------- -->
+<body>
+    <div cam-widget-header="">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/main" title="Tasklist">
+                <span class="brand-name">
+                    <img src="../../smalllogo.png"></img>
+                </span>
+            </a>
+        </div>
+
+        <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav navbar-left">
+                <li>
+                    <a href="/main" class="ng-binding">Home</a>
+                </li>
+                <li>
+                    <a onclick="goBack()" class="ng-binding">Go Back</a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="glyphicon glyphicon-user" id="uid"></span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/logout">Logout</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- *************************** editor *********************************** -->
+    <div class="container">
+       <center> <h3 style="color: #b5152b;">
+          <b>
+            <img src="/esselLogo.png" alt="Smiley face" height="40" width="60" />&nbsp;&nbsp;CUSTOMER COMPLAINT RESPONSE </b>
+        </h3>
+      </center>
+    <div style="padding-bottom:5px;">
+        <input type="button" class="pull-right button btn btn-primary" value="Save" onclick="saveDate(2);" style="margin:5px;">
+        &nbsp;&nbsp;
+        <input type="button" class="pull-right button btn btn-success" value="Complete" onclick="saveDate(0);" style="margin:5px;"> &nbsp;&nbsp;
+      </div>
+        <!-- <a href="/noti" class="button btn btn-primary pull-right"> display </a> -->
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>
+                Notification No
+              </th>
+              <th>
+                Month
+              </th>
+              <th>
+                Year
+              </th>
+              <th>
+                Customer
+              </th>
+              <th>
+                Material No
+              </th>
+            </tr>
+          </thead>
+          <tbody id=tbl_itm>
+          </tbody>
+        </table>
+        <div id="secdata">
+            <hr style="height:2px;background:#b5152b;">
+            <h3 style="color: #b5152b;background-color:#83854234">Secondary Data</h3>
+            NCP Ref No.:
+            <label id='parentdata'></label>
+    </div>
+    <br>
+        <!-- <input type="text" id="ncp"> -->
+        <div class="tab">
+          <button class="tablinks" onclick="openCity(event, 'desc')" id="defaultOpen">Defect Description</button>
+          <button class="tablinks" onclick="openCity(event, 'doc_names')">Document Names</button>
+          <button class="tablinks" onclick="openCity(event, 'summery')">Summary</button>
+          <button class="tablinks" onclick="openCity(event, 'u_situtn')">Understand the situation</button>
+          <button class="tablinks" onclick="openCity(event, 'rt_cause')">Root Cause</button>
+          <button class="tablinks" onclick="openCity(event, 'extent_ev')">Extent of the event</button>
+          <button class="tablinks" onclick="openCity(event, 'impact')">Impact to Quality</button>
+          <button class="tablinks" onclick="openCity(event, 'corr_pre')">Corrective/Preventive</button>
+          <button class="tablinks" onclick="openCity(event, 'tbl_intrnl')">Internal use only</button>
+          <button class="tablinks" onclick="openCity(event, 'response')">Response Expectations</button>
+        </div>
+    
+        <div id="desc" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>Defect Description: detached rolled shoulder</b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+            <div id="edit_df" style="height: 365px;"></div>
+            <br>
+          </div>
+
+        
+          <!-- <textarea name="edit_df" id="edit_df" class="edit_df">
+    
+          </textarea> -->
+        </div>
+        <div id="doc_names" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>Document the names of all involved in the investigation including line operators.</b>
+            </p>
+          </div>
+          <!-- /.panel-heading -->
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table width="100%" class="table table-striped table-bordered table-hover" id="dataTables">
+                <thead id="tble" name="tble">
+                  <tr>
+                    <td>
+                      <input type="text" name="Tname" id="Tname" class="form-control" placeholder="Enter User" required>
+                    </td>
+                    <td>
+                      <button type="button" class="btn btn-default btn-sm add-row" value="Add Row" onclick="addmember()">
+                        <span class="glyphicon glyphicon-plus"></span>
+                      </button>
+                    </td>
+                  </tr>
+                </thead>
+                <tbody id="usr_tbl">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="summery" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>Summarize the event with details that accurately describe the root cause(s) or most probable root cause(s).</b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+            <div id="edit_smry" style="height: 365px;"></div>
+            <br>
+          </div>
+        </div>
+        <div id="u_situtn" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>Provide basic information that simplifies yet accuarately describe the technical aspects of what happened to cause
+                the defect (was material poduced prior to and after defect affected by outage/process failure).</b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+            <div id="edit_uStn" style="height: 355px;"></div>
+            <br>
+          </div>
+        </div>
+        <div id="rt_cause" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>Describe what was done to identify and confirm the root cause(s) include potential causes ruled out and why?</b>
+            </p>
+            <p class="detailsPara">
+              <b>List the root cause as(Human,Material,Method, and Equipment) and why.</b>
+              <b>Ex. Human:Supported or not supported.</b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+    
+            <div id="edit_rtCause" style="height: 345px;"></div>
+            <br>
+          </div>
+        </div>
+        <div id="extent_ev" class="tabcontent">
+          <div>
+            <br>
+            <p class="detailsPara">
+              <b>Document evidence identifying all material lots potentially impacted by the event.Explain the evidence that was
+                gathered to define the scope?</b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+            <form>
+              <div id="edit_exEv" style="height: 345px;"></div>
+              <br>
+            </form>
+          </div>
+        </div>
+        <div id="impact" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>What is the potential quality impact of the material, within the defined scope? What evaluations were conducted
+                to provide the quality assessment? Do you have any inventory of the material lot that has the defect? If so,
+                please describe inspection process done to insure the defect doesn't recur in that lot.Or the isolation process
+              </b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+            <div id="edit_impact" style="height: 335px;"></div>
+            <br>
+          </div>
+        </div>
+        <div id="corr_pre" class="tabcontent">
+          <div>
+            <p class="detailsPara">
+              <br>
+              <b>Document all corrective/preventive actions and the rationale as how the actions are expected to eliminate the root
+                cause(s) Include a clear plan and expected start date of corrective/preventive actions. </b>
+            </p>
+          </div>
+          <div id="editor" class="row col-sm-12">
+            <div id="edit_corPre" style="height: 355px;"></div>
+            <br>
+          </div>
+        </div>
+        <div id="tbl_intrnl" class="tabcontent">
+          <h4>
+            <p class="detailsPara">Internal use only</p>
+          </h4>
+          <table align="center" class="table table-bordered">
+            <tr>
+              <td>ECOM# </td>
+              <td>
+                <input type="text" id="ecom">
+              </td>
+            </tr>
+            <tr>
+              <td>OCP#</td>
+              <td>
+                <input type="text" id="ocp">
+              </td>
+            </tr>
+            <tr>
+              <td>FYI#</td>
+              <td>
+                <input type="text" id="fyi">
+              </td>
+            </tr>
+            <tr>
+              <td>BATCH NUMBER</td>
+              <td>
+                <input type="text" id="b_no">
+              </td>
+            </tr>
+            <tr>
+              <td>DAYCODE NUMBER</td>
+              <td>
+                <input type="text" id="d_no">
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div id="response" class="tabcontent">
+          <div>
+            <br>
+            <b>
+              <p class="detailsPara">
+                The Complaint on material (COM) and FYI have an expected 15 business dat written response.On the suplier response please
+                copy all MPD contacts. Consumer complaints will be issued by QA department.NOTE: If a consumer complaint is found
+                to be supplier related,the consumer complaint will become a supplier QI.(Then a COM will be issued.)</p>
+              <p class="detailsPara">Quality Incident(QI) has a 48 hr initial response and a 5 day final written response expectation. A (COM) is defined
+                as out of specification.A(FYI) is defined, within specification but causes stops and line downtime.</p>
+            </b>
+          </div>
+          <div id="edit_rpns" style="height: 280px;"></div>
+          <br>
+        </div>
+      </div>
+
+
+<footer cam-widget-footer="" version="v7.8.0" class="ng-isolate-scope">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-6 ng-binding" style="text-align: left;">
+                Date and Time displayed in local timezone:
+                <i class="ng-binding">Asia/Calcutta</i>
+            </div>
+            <div class="col-xs-6 ng-binding">
+                Powered by
+                <a href="">Essel BPMN </a>
+                <span class="version ng-binding ">v1.0</span>
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+ 
+     function goBack() {
+            window.history.back();
+        }
+    var uid = localStorage.getItem("uid");
+    document.getElementById('uid').innerHTML = uid;
+    
+    document.getElementById("secdata").style.display='none';
+    
+   </script>
+
+    <script src="../../css/quill/quill.js"></script>
+    <script src="../../css/quill/quill.min.js"></script>
+    <script src="/Quality/Customer/transaction/supplier_resp.js"></script>
+    <script>
+    $(function () {
+     $(document).ready(function () {
+      var f_url = document.URL;
+      var url_array = f_url.split('=');
+      var u_id = url_array[url_array.length - 1];
+      noti_data(u_id);
+      get_updated_data(u_id);
+    });
+
+
+
+/*
+      var editor_smry = new Quill('#edit_smry', {
+        bounds: '#edit_smry',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+      var editor_ustn = new Quill('#edit_uStn', {
+        bounds: '#edit_uStn',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+      var editor_etcause = new Quill('#edit_rtCause', {
+        bounds: '#edit_rtCause',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+      var editor_exev = new Quill('#edit_exEv', {
+        bounds: '#edit_exEv',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+      var editor_impact = new Quill('#edit_impact', {
+        bounds: '#edit_impact',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+      var editor_corpre = new Quill('#edit_corPre', {
+        bounds: '#edit_corPre',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+      var editor_rpns = new Quill('#edit_rpns', {
+        bounds: '#edit_rpns',
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: 'snow',
+      });
+*/
+    });
+
+     /* ******************************** for get data ************************************** */
+      
+/********************************* Editor close ***********************************/
+
+/********************************* For Tab Pane****************************************/
+
+ function openCity(evt, cityName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+      document.getElementById(cityName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+
+    // Get the element with id="defaultOpen" and click on it
+    document.getElementById("defaultOpen").click();
+
+    
+/********************************* For Tab Pane completed****************************************/
+</script>
+    
+
+</body>
+
+</html>
+

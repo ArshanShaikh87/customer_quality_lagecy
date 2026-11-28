@@ -1,0 +1,806 @@
+<html>
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+    <style type="text/css">
+        .main_head {
+            /* background-color: #FFFACD !important; */
+            background-color: #f9cca2 !important;
+        }
+
+        .child_head {
+
+            /* background-color: #F0FFFF !important; */
+            background-color: #fff1e4  !important
+        }
+      
+
+        /* .font_siz {
+            /* font-size: x-small; 
+        } */
+
+        .card {
+            box-shadow: 4px 8px 16px 4px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+            padding: 13px 10px 13px 10px;
+            border-radius: 30px;
+        }
+
+        .card.below {
+            margin-top: 20px !important;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        a {
+            color: #b5152b;
+        }
+
+
+        table {
+            width: 100%;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 2px;
+            text-align: left;
+        }
+
+        .noborder {
+            border-right-style: hidden;
+            border-bottom-style: hidden;
+        }
+
+        table#t01 tr:nth-child(even) {
+            background-color: #eee;
+        }
+
+        table#t01 tr:nth-child(odd) {
+            background-color: #fff;
+        }
+
+        table#t01 th {
+            background-color: black;
+            color: white;
+
+        }
+
+        #cssTable td {
+            padding: 2px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        #cssTable th {
+            padding: 7px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .ql-editor img {
+            height: auto;
+            width: 50%;
+        }
+
+        #noalign, .noalign {
+            text-align: left !important;
+        }
+
+        .detailsPara {
+            color: #b5152b;
+        }
+
+        @media print {
+
+            a[href]:after {
+                content: none !important;
+            }
+
+            #non-printable {
+                display: none !important;
+            }
+
+            #printable {
+                display: block;
+            }
+        }
+
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+        }
+
+        body {
+            top: 0px !important;
+        }
+
+        /* Collage Layout for Images */
+        .collage-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .collage-item {
+            flex: 1 1 calc(30%);
+            max-width: calc(50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+        }
+    </style>
+
+    <title>Entgra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../css/styles.css">
+    <!-- <link rel="stylesheet" type="text/css" href="../../css/bootstrap.min.css"> -->
+    <link rel="stylesheet" type="text/css" href="../../css/user-styles.css">
+    <!-- <link rel="stylesheet" type="text/css" href="./css/bootstrap.min.css"> -->
+
+    <link rel="stylesheet" href="../../views/css/font-awesome.min.css">
+    <link rel="stylesheet" href="../../../css/notification.css">
+
+    <link rel="stylesheet" type="text/css" href="../../css/quill/quill.snow.css">
+    <script src="../../css/quill/quill.min.js"></script>
+    <script src="../../css/quill/quill.js"></script>
+    <link rel="stylesheet" type="text/css" href="../../css/fishbone.css">
+
+    <!--<script type="text/javascript" charset="UTF-8" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>-->
+
+
+</head>
+
+<body>
+    <!--<div cam-widget-header="" id="non-printable">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/main" title="Tasklist">
+                <span class="brand-name">
+                    <img src="../../smalllogo.png"></img>
+                </span>
+            </a>
+            <div class="small-screen-warning">
+                <span class="glyphicon glyphicon-exclamation-sign ng-scope"
+                    tooltip="CAM_WIDGET_HEADER_SMALL_SCREEN_WARNING" tooltip-placement="bottom">
+                </span>
+            </div>
+        </div>
+
+        <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav navbar-left">
+                <li>
+                    <a href="/customer_quality" class="ng-binding">Home</a>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown">
+                        <span class="glyphicon glyphicon-user" id="uid"></span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="/logout">Logout</a>
+                        </li>
+                    </ul>
+                </li>
+        <li>
+          <div id="google_translate_element"></div>
+        </li>
+            </ul>
+        </div>
+    </div>
+    <br>-->
+
+    <!--<div class="container">-->
+    <div class="col-md-12">
+        <div class="panel">
+            <div class="panel-body">
+                <table id='cssTable'>
+                    <tr>
+                        <td colspan="12">
+                            <table>
+                                <tr>
+                                    <td colspan=2 style="background-color:#f9cca2;">
+                                        <img src="../../../img/essel_new_logo.png" alt="Smiley face" height="75"
+                                            width="100">
+                                    </td>
+                                    <td colspan="8" style="background-color:#f9cca2;">
+                                        <h2 style="color:#b5152b;background-color:#f9cca2;">8D - PROBLEM RESOLUTION REPORT</h2>
+                                        </center>
+                                    </td>
+                                    <td colspan="2"style="background-color:#f9cca2;">
+                                        EPL/CP/CPA/02
+                                        <br>Issue Date : 28/11/2007
+                                        <br>Revision No :08
+                                        <br>Rev. Date : 29.12.2025
+                                        <br>Rev # : 8
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <th colspan="1">SAP Notification number:</th>
+                        <td colspan="1" id="NCP_ref"></td>
+
+                        <th colspan="1">Notification Creation Date / complaint received :</th>
+                        <td colspan="1" id='NCP_ref_date'></td>
+
+                        <th colspan="2">Plant:</th>
+                        <td colspan="2" id='s_loc_no'></td>
+                        <th colspan="2">Delivery No:</th>
+                        <td colspan="2" id='s_delivery_no'></td>
+                    </tr>
+                    <tr>
+                        <th colspan="1">Customer Name:</th>
+                        <td colspan="1" id="s_cust_name"></td>
+                        <th colspan="1">Material Code / Product #:</th>
+                        <td colspan="1" id='s_compl_on_mat_code'></td>
+                        <th colspan="2">Product Name:</th>
+                        <td id="s_compl_on_mat_desc" colspan="2"></td>
+                        <th colspan="2">Complaint description:</th>
+                        <td colspan="2" id="complt_descri"></td>
+                    </tr>
+                    <tbody id="batch_detail" colspan="12">
+
+                    </tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'>D0 |PROBLEM ASSESSMENT</th>
+                    </tr>
+                    <tr>
+                        <th colspan="2" class="child_head">
+                            Problem Scope
+                        </th>
+                        <th rowspan="6">&nbsp;&nbsp;</th>
+                        <th colspan="2" class="child_head">
+                            Problem Severity
+                        </th>
+                        <th rowspan="6">&nbsp;&nbsp; </th>
+                        <th colspan="2" class="child_head">
+                            Problem Source
+                        </th>
+                        <th class="child_head">
+                            % Defect
+                        </th>
+                        <th rowspan="6">&nbsp;&nbsp;</th>
+                        <th colspan="2" class="child_head">
+                            Process History
+                        </th>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" id='noalign'>New</th>
+                        <td id="new" rowspan="2"></td>
+                        <td id='noalign'>Safety</td>
+                        <td id="safety"></td>
+                        <td rowspan="2" colspan="2" id='noalign'>Essel Process</td>
+                        <td rowspan="2" id='print'></td>
+                        <td rowspan="2" id='noalign'>Present Scrap %</td>
+                        <td rowspan="2" id='ppm' colspan="1"></td>
+                    </tr>
+                    <tr>
+                        <td id='noalign'>Regularity</td>
+                        <td id="regularity"></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2" id='noalign'>Existing</th>
+                        <td id="exixting" rowspan="2"></td>
+                        <td>Functional</td>
+                        <td id="functional"></td>
+                        <td rowspan="2" colspan="2" id='noalign'>Customer</td>
+                        <td rowspan="2" id='cust'></td>
+
+                        <td rowspan="3">Process Audit Rating /Score</td>
+                        <td id='audit' colspan="1" rowspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td id='noalign'>Aesthetic</td>
+                        <td id="aesthetic"></td>
+                    </tr>
+                    <tr>
+                        <td id='noalign'>Reopened</th>
+                        <td id="reopened"></td>
+                        <td id='noalign'>Others</td>
+                        <td id="others"></td>
+                        <td colspan="2" id='noalign'>Other</td>
+                        <td id='other'></td>
+                    </tr>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'>D1 |TEAM FORMATION</th>
+                    </tr>
+                    
+                    <tr>
+                        <th class="child_head" colspan="6">Name</th>
+                        <th class="child_head" colspan="6">Department</th>
+                    </tr>
+                    <tbody id='teamFormationMemberData'>
+                                        
+                    </tbody>
+                    
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'>D2 |PROBLEM DEFINITION (Attach
+                            Photographic details of failure,Attach Trend Date,Pareto Analysis,Warranty
+                            etc.)
+                        </th>
+                    </tr>
+                    <tr>
+                        <!-- <td colspan="12" id="editor_data" style="overflow: auto !important;"></td>  -->
+                        <td colspan="12" id="editor_data"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='noalign'>What is the problem?</td>
+                        <td colspan="10" id="problem_text" class="noalign" placeholder="">
+                            <!-- <textarea id="problem_text" class="form-control" placeholder=""></textarea> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='noalign'>When it has happened?</td>
+                        <td colspan="10" id="when_text" class="noalign" placeholder="">
+                            <!-- <textarea id="when_text" class="form-control" placeholder=""></textarea> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='noalign'>Where it has happened?</td>
+                        <td colspan="10" id="where_text" class="noalign" placeholder="">
+                            <!-- <textarea id="where_text" class="form-control" placeholder=""></textarea> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='noalign'>How much? Impact</td>
+                        <td colspan="10" id="impact_text" class="noalign" placeholder="">
+                            <!-- <textarea id="impact_text" class="form-control" placeholder=""></textarea> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='noalign'>How it was detected?</td>
+                        <td colspan="10" id="how_detected" class="noalign" placeholder="">
+                            <!-- <textarea id="how_detected" class="form-control" placeholder=""></textarea> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class='noalign'>Who has detected?</td>
+                        <td colspan="10" id="who_detected" class="noalign" placeholder="">
+                            <!-- <input id="who_detected" type="text" class="form-control" placeholder=""> -->
+                        </td>
+                    </tr>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'> D3 |CONTAINMENT ACTION / SHORT TERM ACTION</th>
+                    </tr>
+                    <tr>
+                        <th colspan="1">Sr.no.</th>
+                        <th colspan="3">What</th>
+                        <th colspan="2">When</th>
+                        <th colspan="2">Who</th>
+                        <th colspan="1">Department</th>
+                        <th colspan="3">Remarks</th>
+                    </tr>
+                    <tbody id='caData'>
+
+                    </tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'> D4 |ROOT CAUSE ANALYSIS - WHY ~ WHY ..ANALYSIS
+                            (Attach
+                            Ishikawa diagram-Cause & Effect)</th>
+                    </tr>
+                    <!-- Occurrence Part -->
+                    <tr id='occ_section_header' class="font_siz" style="display:none;">
+                        <th colspan="12" class="child_head" style="background-color: #fff1e4 !important; color: #665353 !important; text-align: center; border: 1px solid #ccc;">OCCURRENCE - WHY WHY ANALYSIS</th>
+                    </tr>
+                    <tr id='cause_occ' class="font_siz" style="display:none;">
+                        <!-- Arshan -->
+                        <th class="child_head">Probable</th>
+                        <th class="child_head">Discription</th>
+                    </tr>
+                    <tr id='c_nm_occ' class="font_siz" style="display:none;">
+                        <th>Causes</th>
+                    </tr>
+                    <tbody id='rootDataOcc'></tbody>
+
+                    <!-- Spacer Section -->
+                    <tr id='nd_spacer' style="display:none; height: 10px;"><td colspan="12" style="border:none;"></td></tr>
+
+                    <!-- Non-Detection Part -->
+                    <tr id='nd_section_header' class="font_siz" style="display:none;">
+                        <th colspan="12" class="child_head" style="background-color: #fff1e4 !important; color:#665353 !important; text-align: center; border: 1px solid #ccc;">NON-DETECTION - WHY WHY ANALYSIS</th>
+                    </tr>
+                    <tr id='cause_nd' class="font_siz" style="display:none;">
+                        <!-- Arshan -->
+                        <th class="child_head">Probable</th>
+                        <th class="child_head">Discription</th>
+                    </tr>
+                    <tr id='c_nm_nd' class="font_siz" style="display:none;">
+                        <th>Causes</th>
+                    </tr>
+                    <tbody id='rootDataNd'></tbody>
+
+                    <tr>
+                        <td colspan="12" style="padding: 0; text-align: center;">
+                            <div class="fishbone-report-container">
+                            <div class="fishbone-report-wrapper">
+                <div class="bg-img fishbone-report">
+                    <div class="col-md-12" style="color: #b5152b;">
+                        <label class="lbl1"><span id="head1">MATERIAL</span></label>
+                        <label class="lbl2"><span id="head2">MACHINE</span></label>
+                        <label class="lbl3"><span id="head3">MAN</span></label>
+                    </div>
+                    <div class="col-mdtextarea">
+                        <textarea type="text" id="cause1" name="cause1" class="customInput input1 chk_mat" readonly></textarea>
+                        <textarea type="text" id="cause4" name="cause4" class="customInput input2 chk_mac" readonly></textarea>
+                        <textarea type="text" id="cause7" name="cause7" class="customInput input3 chk_man" readonly></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <textarea type="text" id="cause2" name="cause2" class="customInput input4 chk_mat" readonly></textarea>
+                        <textarea type="text" id="cause5" name="cause5" class="customInput input5 chk_mac" readonly></textarea>
+                        <textarea type="text" id="cause8" name="cause8" class="customInput input6 chk_man" readonly></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <textarea type="text" id="cause3" name="cause3" class="customInput input7 chk_mat" readonly></textarea>
+                        <textarea type="text" id="cause6" name="cause6" class="customInput input8 chk_mac" readonly></textarea>
+                        <textarea type="text" id="cause9" name="cause9" class="customInput input9 chk_man" readonly></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <textarea id="cause19" name="cause19" class="customInput input19" readonly></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <textarea type="text" id="cause10" name="cause10" class="customInput input10 chk_meth" readonly></textarea>
+                        <textarea type="text" id="cause13" name="cause13" class="customInput input11 chk_meas" readonly></textarea>
+                        <textarea type="text" id="cause16" name="cause16" class="customInput input12 chk_mnat" readonly></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <textarea type="text" id="cause11" name="cause11" class="customInput input13 chk_meth" readonly></textarea>
+                        <textarea type="text" id="cause14" name="cause14" class="customInput input14 chk_meas" readonly></textarea>
+                        <textarea type="text" id="cause17" name="cause17" class="customInput input15 chk_mnat" readonly></textarea>
+                    </div>
+                    <div class="col-md-12">
+                        <textarea type="text" id="cause12" name="cause12" class="customInput input16 chk_meth" readonly></textarea>
+                        <textarea type="text" id="cause15" name="cause15" class="customInput input17 chk_meas" readonly></textarea>
+                        <textarea type="text" id="cause18" name="cause18" class="customInput input18 chk_mnat" readonly></textarea>
+                    </div>
+                    <div class="col-md-12" style="color: #b5152b;">
+                        <label class="lbl4"><span id="head4">METHOD</span></label>
+                        <label class="lbl5"><span id="head5">MEASUREMENT</span></label>
+                        <label class="lbl6"><span id="head6">MOTHER NATURE</span></label>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <style>
+                /* The container defines the exact SCALED layout footprint.
+                   Since it's inline-block, the parent td's text-align: center will center it. */
+                .fishbone-report-container {
+                    display: inline-block;
+                    width: 864px;  /* 1220px * 0.70 */
+                    height: 480px; /* Calculated from total 690px visual height * 0.70 */
+                    overflow: hidden;
+                    text-align: left; /* FIX ISSUE 1: Restore left alignment for relatively positioned labels! */
+                    background-color: white;
+                }
+
+                /* Inner wrapper has absolute original dimensions providing infinite room for flowed elements */
+                .fishbone-report-wrapper {
+                    width: 1220px;
+                    height: 750px; /* Safe static height so internal elements don't get chopped before scaling */
+                    transform: scale(0.70);
+                    transform-origin: top left; /* Scale from top-left into the bounded box */
+                    margin: -45px 0 0 0; /* Minimal whitespace: pull the 71px empty margin up (approx 65px * 0.7) */
+                }
+
+                .fishbone-report {
+                    page-break-inside: avoid;
+                }
+
+                /* Fix for printing without clipping */
+                @media print {
+                    .fishbone-report-container {
+                        width: 793px !important;  /* 1220px * 0.65 */
+                        height: 445px !important; /* Visual height * 0.65 */
+                    }
+                    .fishbone-report-wrapper {
+                        transform: scale(0.65) !important;
+                        margin: -42px 0 0 0 !important;
+                    }
+                    .customInput {
+                        border: 1px solid #777 !important; /* Ensure borders print clearly */
+                    }
+                }
+            </style>
+                        </td>
+                    </tr>
+                    <tr class="child_head">
+                        <th>Root Cause Analysis Tools</th>
+                        <th colspan="2">Brainstorming</th>
+                        <th colspan="2">Pareto Analysis</th>
+                        <th colspan="2">Histogram</th>
+                        <th colspan="2">Ishikawa - Fish Bone</th>
+                        <th colspan="2">Scatter Plot</th>
+                        <th colspan="1">Control Chart</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input class="chk" name="chk" type="checkbox" id="chkOC" checked disabled>
+                        </td>
+                        <td colspan="2">
+                            <input class="chk" name="chk" type="checkbox" id="chkB" disabled>
+                        </td>
+                        <td colspan="2">
+                            <input class="chk" name="chk" type="checkbox" id="chkPPA" disabled>
+                        </td>
+                        <td colspan="2">
+                            <input class="chk" name="chk" type="checkbox" id="chkHIs" disabled>
+                        </td>
+                        <td colspan="2">
+                            <input class="chk" name="chk" type="checkbox" id="chkIFB" disabled>
+                        </td>
+                        <td colspan="2">
+                            <input class="chk" name="chk" type="checkbox" id="chkSPP" disabled>
+                        </td>
+                        <td colspan="1">
+                            <input class="chk" name="chk" type="checkbox" id="chkCCC" disabled>
+                        </td>
+                    </tr>
+                    <tr id="causeLibBlockMainHead">
+                        <th colspan="12" class="main_head" id='noalign'> D4-A |CONSOLIDATED CAUSE LIBRARY (ALL 6 TABS)
+                        </th>
+
+                    </tr>
+                    <tr>
+                        <td colspan="12" style="padding: 0; margin: 0;">
+                            <table border="1" style="width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; padding: 0;">
+                                <thead>
+                                    <tr id="causeLibBlockChildHead" class="child_head">
+                                        <th style="width: 5%;">Sr No</th>
+                                        <th style="width: 10%;">Tab Name</th>
+                                        <th style="width: 45%;">Cause</th>
+                                        <th style="width: 28%;">Validation</th>
+                                        <th style="width: 12%;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id='consolidatedCauseLibrary'>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <tbody id='sfaReportSection'></tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'> D5 |CORRECTIVE ACTIONS / LONG TERM ACTION
+                            (Attach Photographs
+                            of actions taken)</th>
+                    </tr>
+                    <tr>
+                        <td colspan="12" id="d5_images_display" style="text-align: center;"></td>
+                    </tr>
+                    <tr class="child_head">
+                        <th colspan="4">What</th>
+                        <th colspan="3">When</th>
+                        <th colspan="2">Who</th>
+                        <th colspan="2">Department</th>
+                        <th colspan="1">Remarks</th>
+                    </tr>
+                    <tbody id='calData'>
+                    </tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'> D6 |MONITORING EFFECTIVENESS OF CORRECTIVE
+                            ACTIONS (REVIEW)
+                        </th>
+
+                    </tr>
+                    <tr class="child_head">
+                        <th colspan='4'>What</th>
+                        <th colspan='2'>When</th>
+                        <th colspan='2'>Actual Completion Date</th>
+                        <th colspan="2">Result of Action</th>
+                        <th colspan="1">Date of Review</th>
+                        <th>Status</th>
+                    </tr>
+                    <tbody id='meocData'>
+
+                    </tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'> D7-A |PREVENTION (List other similar process &
+                            products with
+                            the potential for the same defect)</th>
+                    </tr>
+                    <tr>
+                        <td colspan="12" id="d7_images_display" style="text-align: center;"></td>
+                    </tr>
+                    <tr class="child_head">
+                        <th colspan='3'>What</th>
+                        <th colspan='2'>Who</th>
+                        <th colspan='1'>Department</th>
+                        <th colspan='3'>When</th>
+                        <th colspan='3'>Remark</th>
+                    </tr>
+                    <tbody id="preData">
+
+                    </tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'> D7-B |REVIEW - DOCUMENTS / SYSTEMS (Attach copies
+                            of all
+                            revised documents)</th>
+
+                    </tr>
+                    <tr class="child_head">
+                        <th colspan="3">QMS Document</th>
+                        <th> P if Yes</th>
+                        <th colspan="2">Responsible</th>
+                        <th colspan='2'>Planned Date</th>
+                        <th colspan='2'>Actual Date</th>
+                        <th colspan='2'>Status</th>
+                    </tr>
+                    <tbody id='srdata'></tbody>
+                    <tr>
+                        <th colspan="12" class="main_head" id='noalign'>
+                            D8 | PROBLEM CLOSURE & SIGN-OFF
+                        </th>
+                    </tr>
+                    <tbody>
+                        <tr>
+                            <!-- Left Section -->
+                            <td colspan="6" style="vertical-align: top; padding: 0;">
+                                <table border="1" style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="6" class="child_head">
+                                                PROBLEM PROGRESS SUMMARY
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="3">Phase</th>
+                                            <th colspan="3">Completion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id='pcData'>
+                                        <!-- Dynamic Phase/Completion data here -->
+                                    </tbody>
+                                </table>
+                            </td>
+
+                            <!-- Right Section -->
+                            <td colspan="6" style="vertical-align: top; padding: 0;">
+                                <table border="1" style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="8" class="child_head">CLOSURE SIGN-OFF
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="6">Team Member</th>
+                                            <th colspan="6">Area</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id='memberData'>
+                                        <!-- Dynamic Team/Area data here -->
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <!-- </table> -->
+
+                    <tr>
+                        <th colspan="8" class="noborder"> Total Time required for rejected product analysis in days
+                        </th>
+                        <th rowspan="2" style="border-right-style:hidden;"> = </th>
+                        <td colspan="4" rowspan="2">
+                            <input type="text" class="form-control" name="t_time" id="t_time" readonly>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="7" style="border-right-style:hidden;"> (Determination of root cause,
+                            corrective action & monitoring effectiveness of implementation)</td>
+                    </tr>
+                </table>
+                <div id="qh_approval_print_section" style="margin-top: 10px; display: none;">
+                    <table border="1" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5px; text-align: left; width: 33%;"><b>Quality Head Approval Status:</b> <span id="qh_print_status"></span></td>
+                            <td style="padding: 5px; text-align: left; width: 33%;"><b>Quality Head:</b> <span id="qh_print_name"></span></td>
+                            <td style="padding: 5px; text-align: left; width: 33%;"><b>Plant:</b> <span id="qh_print_plant"></span></td>
+                        </tr>
+                        <!--<tr id="qh_print_remarks_row" style="display: none;">
+                            <td colspan="3" style="padding: 5px; text-align: left; font-size: 13px;"><b>Remarks:</b> <span id="qh_print_remarks"></span></td>
+                        </tr>-->
+                        <tr id="qh_print_rejection_reason_row" style="display: none;">
+                            <td colspan="3" style="padding: 5px; text-align: left; font-size: 11px; font-style: italic; color: #b5152b;">
+                                <i class="fa fa-info-circle"></i> QH had Approved this report, but since the Unit Head (UH) has Rejected it, the Quality Head status is also reset to Rejected to allow for complete correction.
+                            </td> 
+                        </tr>
+                    </table>
+                </div>
+                <div id="uh_approval_print_section" style="margin-top: 5px; display: none;">
+                    <table border="1" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="padding: 5px; text-align: left; width: 33%;"><b>Unit Head Approval Status:</b> <span id="uh_print_status"></span></td>
+                            <td style="padding: 5px; text-align: left; width: 33%;"><b>Unit Head:</b> <span id="uh_print_name"></span></td>
+                            <td style="padding: 5px; text-align: left; width: 33%;"><b>Plant:</b> <span id="uh_print_plant"></span></td>
+                        </tr>
+                       <!--<tr id="uh_print_remarks_row" style="display: none;">
+                            <td colspan="3" style="padding: 5px; text-align: left; font-size: 13px;"><b>Remarks:</b> <span id="uh_print_remarks"></span></td>
+                        </tr> -->
+                    </table>
+                </div>
+<p colspan="3" class="" id="noalign" style="color:red;text-align: right;"><b>This is system generated report, hence doesn't require signature</b><p>
+
+                <br>
+                <center>
+                    <button class="button btn btn-success" onclick="prnt()" id="non-printable">Print</button>
+                </center>
+            </div>
+
+        </div>
+    </div>
+    <!--</div>-->
+
+
+    <!--<footer cam-widget-footer="" version="v7.8.0" class="ng-isolate-scope" id="non-printable">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xs-6 ng-binding" style="text-align: left;">
+                    Date and Time displayed in local timezone:
+                    <i class="ng-binding">Asia/Calcutta</i>
+                </div>
+                <div class="col-xs-6 ng-binding">
+                    Powered by
+                    <a href="/">Essel BPMN </a>
+                    <span class="version ng-binding ">v1.0</span>
+                </div>
+            </div>
+        </div>
+    </footer>-->
+    <script src="../../assets/date-input-polyfill.dist.js"></script>
+    <script type="text/javascript" charset="UTF-8" src="/Quality/Customer/transaction/pr_reports_display.js"></script>
+    <!-- <script type="text/javascript" charset="UTF-8" src="/Quality/Customer/transaction/quill_editor.js"></script> -->
+
+    <script src="../../../js/notification.js"></script>
+    <script>
+        /* async function callNoti() {
+             await customizeMgs("Notification 8D-From Report ", "From here you can view the 8D-form Report and take print format !!");
+             await showMessage();
+         }
+         callNoti();
+         setTimeout(function () { dismissMessage(); }, 10000);
+ 
+         function goBack() {
+             window.history.back();
+         } */
+        var uid = localStorage.getItem("uid");
+        if (document.getElementById('uid')) {
+            document.getElementById('uid').innerHTML = uid;
+        }
+        function prnt() {
+            window.print();
+        }
+    </script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+        }
+    </script>
+</body>
+
+
+</html>
